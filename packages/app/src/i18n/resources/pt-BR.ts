@@ -3292,6 +3292,7 @@ export const ptBR: TranslationResources = {
         toggleSettings: "Alternar Configurações",
         toggleFocusMode: "Alternar modo de foco",
         cycleTheme: "Alternar tema",
+        cycleSidebarView: "Alternar visualização da barra lateral",
         focusMessageInput: "Focar entrada de mensagem",
         toggleModelPicker: "Abrir ou fechar o seletor de modelos",
         cycleEffort: "Alternar o nível de esforço",

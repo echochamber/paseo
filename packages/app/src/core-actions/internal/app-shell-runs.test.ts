@@ -29,6 +29,7 @@ interface ShellState {
   hasLastWorkspace?: boolean;
   switcherTakesStep?: boolean;
   projectPickerHost?: boolean;
+  hasOtherSidebarView?: boolean;
   overrides?: ShortcutOverrides;
 }
 
@@ -59,6 +60,10 @@ function createShell(state: ShellState = {}) {
     openProjectPicker: () => did.push(["open-project-picker"]),
     toggleAgentList: () => did.push(["toggle-agent-list"]),
     cycleTheme: () => did.push(["cycle-theme"]),
+    cycleSidebarView: () => {
+      did.push(["cycle-sidebar-view"]);
+      return state.hasOtherSidebarView ?? true;
+    },
     dispatch: (actionId) => core.actions.dispatch(actionId),
   };
   const core = createCoreRegistries(createAppShellRuns(shell));
@@ -258,10 +263,16 @@ describe("callbacks and pickers", () => {
     ["paseo/sidebar.toggle.both", "toggle-agent-list"],
     ["paseo/theme.cycle", "cycle-theme"],
     ["paseo/project.open", "open-project-picker"],
+    ["paseo/sidebar.view.cycle", "cycle-sidebar-view"],
   ] as const)("%s → %s", (actionId, effect) => {
     const { actions, did } = createShell();
     expect(actions.dispatch(actionId)).toBe(true);
     expect(did).toEqual([[effect]]);
+  });
+
+  it("declines the sidebar view shortcut when no plugin offers another view", () => {
+    const { actions } = createShell({ hasOtherSidebarView: false });
+    expect(actions.dispatch("paseo/sidebar.view.cycle")).toBe(false);
   });
 });
 

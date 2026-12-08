@@ -504,6 +504,19 @@ export const CORE_BINDINGS: readonly KeybindingInput[] = [
     combo: "Ctrl+Alt+T",
     when: { mac: false, commandCenter: false, terminal: false },
   },
+  // --- Sidebar view cycling ---
+  {
+    id: "sidebar-view-cycle-cmd-alt-s-mac",
+    actionId: "paseo/sidebar.view.cycle",
+    combo: "Cmd+Alt+S",
+    when: { mac: true, commandCenter: false },
+  },
+  {
+    id: "sidebar-view-cycle-ctrl-alt-s-non-mac",
+    actionId: "paseo/sidebar.view.cycle",
+    combo: "Ctrl+Alt+S",
+    when: { mac: false, commandCenter: false, terminal: false },
+  },
   // --- Message input ---
   {
     id: "message-input-focus-cmd-l-mac",

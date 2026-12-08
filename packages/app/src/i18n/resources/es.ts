@@ -3311,6 +3311,7 @@ export const es: TranslationResources = {
         toggleSettings: "Alternar configuración",
         toggleFocusMode: "Alternar modo de enfoque",
         cycleTheme: "Tema del ciclo",
+        cycleSidebarView: "Alternar vista de la barra lateral",
         focusMessageInput: "Entrada de mensaje de enfoque",
         toggleModelPicker: "Abrir o cerrar el selector de modelos",
         cycleEffort: "Alternar el nivel de esfuerzo",

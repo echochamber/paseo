@@ -23,6 +23,7 @@ export const CORE_ACTIONS: readonly CoreActionDefinition[] = [
   { id: "paseo/sidebar.toggle.left", title: "Toggle left sidebar" },
   { id: "paseo/sidebar.toggle.right", title: "Toggle right sidebar", context: "workspace" },
   { id: "paseo/sidebar.toggle.both", title: "Toggle both sidebars" },
+  { id: "paseo/sidebar.view.cycle", title: "Cycle sidebar view" },
   { id: "paseo/workspace.navigate.index", title: "Jump to workspace" },
   { id: "paseo/workspace.previous", title: "Previous workspace" },
   { id: "paseo/workspace.next", title: "Next workspace" },

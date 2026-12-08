@@ -3394,6 +3394,7 @@ export const en = {
         toggleSettings: "Toggle settings",
         toggleFocusMode: "Toggle focus mode",
         cycleTheme: "Cycle theme",
+        cycleSidebarView: "Cycle sidebar view",
         focusMessageInput: "Focus message input",
         toggleModelPicker: "Toggle model picker",
         cycleEffort: "Cycle effort",

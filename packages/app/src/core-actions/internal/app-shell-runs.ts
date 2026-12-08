@@ -21,6 +21,7 @@ export const APP_SHELL_ACTION_IDS = [
   "paseo/command-center.files",
   "paseo/shortcuts-dialog.toggle",
   "paseo/theme.cycle",
+  "paseo/sidebar.view.cycle",
   "paseo/sidebar.toggle.left",
   "paseo/sidebar.toggle.both",
   "paseo/workspace.navigate.index",
@@ -54,6 +55,8 @@ export interface AppShell {
   openProjectPicker(): void;
   toggleAgentList(): void;
   cycleTheme(): void;
+  /** Returns whether there was another sidebar view to switch to. */
+  cycleSidebarView(): boolean;
   dispatch(actionId: string): boolean;
 }
 
@@ -119,6 +122,7 @@ export function createAppShellRuns(shell: AppShell): AppShellRuns {
       store.setShortcutsDialogOpen(!store.shortcutsDialogOpen);
     },
     "paseo/theme.cycle": () => shell.cycleTheme(),
+    "paseo/sidebar.view.cycle": () => (shell.cycleSidebarView() ? undefined : DECLINED),
     // A focused workspace takes both sidebars first; elsewhere only the agent list exists.
     "paseo/sidebar.toggle.left": () => shell.toggleAgentList(),
     "paseo/sidebar.toggle.both": () => shell.toggleAgentList(),

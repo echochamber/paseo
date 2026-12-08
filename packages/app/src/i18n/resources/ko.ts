@@ -3320,6 +3320,7 @@ export const ko: TranslationResources = {
         toggleSettings: "설정 토글",
         toggleFocusMode: "집중 모드 토글",
         cycleTheme: "테마 순환",
+        cycleSidebarView: "사이드바 보기 순환",
         focusMessageInput: "메시지 입력란에 포커스",
         toggleModelPicker: "모델 선택기 열기 또는 닫기",
         cycleEffort: "추론 강도 순환",

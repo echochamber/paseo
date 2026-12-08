@@ -3203,6 +3203,7 @@ export const zhCN: TranslationResources = {
         toggleSettings: "切换设置",
         toggleFocusMode: "切换专注模式",
         cycleTheme: "循环切换主题",
+        cycleSidebarView: "循环切换侧边栏视图",
         focusMessageInput: "聚焦消息输入框",
         toggleModelPicker: "打开或关闭模型选择器",
         cycleEffort: "循环切换推理强度",

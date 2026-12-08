@@ -152,6 +152,7 @@ import {
   parseServerIdFromPathname,
 } from "@/utils/host-routes";
 import { PluginCatalogSync } from "@/plugins";
+import { useCycleSidebarView } from "@/plugins/sidebar-view";
 import { NotificationOpenRouter } from "@/notification-open/react";
 import { ensureOsNotificationPermission } from "@/utils/os-notifications";
 
@@ -423,7 +424,9 @@ function AppContainer({ children, chromeEnabled: chromeEnabledOverride }: AppCon
   // other non-workspace routes) don't need a special-case to keep shortcuts alive.
   const keyboardShortcutsEnabled = chromeEnabled || pathname.startsWith("/settings");
 
-  useAppShellActions({ isMobile: isCompactLayout, toggleAgentList, cycleTheme });
+  const cycleSidebarView = useCycleSidebarView();
+
+  useAppShellActions({ isMobile: isCompactLayout, toggleAgentList, cycleTheme, cycleSidebarView });
   useCoreKeyboardShortcuts({
     enabled: keyboardShortcutsEnabled,
     isMobile: isCompactLayout,

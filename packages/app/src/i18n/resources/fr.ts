@@ -3313,6 +3313,7 @@ export const fr: TranslationResources = {
         toggleSettings: "Afficher/masquer les paramètres",
         toggleFocusMode: "Activer/désactiver le mode focus",
         cycleTheme: "Parcourir les thèmes",
+        cycleSidebarView: "Parcourir les vues de la barre latérale",
         focusMessageInput: "Aller à la zone de saisie",
         toggleModelPicker: "Ouvrir ou fermer le sélecteur de modèle",
         cycleEffort: "Parcourir les niveaux d’effort",

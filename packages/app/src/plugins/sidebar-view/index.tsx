@@ -171,3 +171,4 @@ const styles = StyleSheet.create((theme) => ({
 }));
 
 export { SidebarViewPicker } from "./picker";
+export { useCycleSidebarView } from "./selection";

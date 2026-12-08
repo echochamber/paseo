@@ -416,6 +416,12 @@ describe("keyboard-shortcuts", () => {
       action: "paseo/theme.cycle",
     },
     {
+      name: "matches Cmd+Alt+S to cycle sidebar view on macOS when Option substitutes event.key",
+      event: { key: "\u00DF", code: "KeyS", metaKey: true, altKey: true },
+      context: { isMac: true },
+      action: "paseo/sidebar.view.cycle",
+    },
+    {
       name: "matches Alt+Shift+[ to previous tab on macOS when Option substitutes event.key",
       event: { key: "\u201D", code: "BracketLeft", altKey: true, shiftKey: true },
       context: { isMac: true },

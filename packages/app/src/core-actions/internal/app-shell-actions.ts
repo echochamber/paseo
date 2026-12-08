@@ -24,10 +24,12 @@ export function useAppShellActions({
   isMobile,
   toggleAgentList,
   cycleTheme,
+  cycleSidebarView,
 }: {
   isMobile: boolean;
   toggleAgentList: () => void;
   cycleTheme: () => void;
+  cycleSidebarView: () => boolean;
 }): void {
   const actions = useActionRegistry();
   const bindings = useKeybindings();
@@ -75,6 +77,7 @@ export function useAppShellActions({
     },
     toggleAgentList,
     cycleTheme,
+    cycleSidebarView,
     dispatch: (actionId) => actions.dispatch(actionId),
   };
 

@@ -3299,6 +3299,7 @@ export const ru: TranslationResources = {
         toggleSettings: "Переключить настройки",
         toggleFocusMode: "Переключить режим фокусировки",
         cycleTheme: "Переключить тему",
+        cycleSidebarView: "Переключить вид боковой панели",
         focusMessageInput: "Перейти к полю ввода сообщения",
         toggleModelPicker: "Открыть или закрыть выбор модели",
         cycleEffort: "Переключить уровень усилий",

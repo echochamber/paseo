@@ -3277,6 +3277,7 @@ export const ar: TranslationResources = {
         toggleSettings: "تبديل الإعدادات",
         toggleFocusMode: "تبديل وضع التركيز",
         cycleTheme: "موضوع الدورة",
+        cycleSidebarView: "التبديل بين عروض الشريط الجانبي",
         focusMessageInput: "التركيز على إدخال الرسالة",
         toggleModelPicker: "فتح منتقي النموذج أو إغلاقه",
         cycleEffort: "التنقل بين مستويات الجهد",

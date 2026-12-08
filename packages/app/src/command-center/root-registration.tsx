@@ -41,6 +41,8 @@ import type { CommandCenterContribution, CommandCenterIconProps } from "./contri
 import { getCommandCenterIcon } from "./icon";
 import { useCommandCenterActionRunner, useCommandCenterActions } from "./provider";
 import { buildGroupingContribution, buildThemeSublistContribution } from "./root-contributions";
+import { useInstalledPlugins } from "@/plugins/registry";
+import { sidebarViews } from "@/plugins/sidebar-view/catalog";
 import { getThemeCommandCenterIcon } from "./theme-icon";
 
 const ThemedPlus = withUnistyles(Plus, (theme) => ({ color: theme.colors.foregroundMuted }));
@@ -146,6 +148,7 @@ export function CommandCenterRootActions() {
   const toggleDesktopAgentList = usePanelStore((state) => state.toggleDesktopAgentList);
   const toggleAgentList = isCompact ? toggleMobileAgentList : toggleDesktopAgentList;
   const themeOptions = useThemeOptions();
+  const hasSidebarViews = sidebarViews(useInstalledPlugins()).length > 0;
   const actions = useMemo<CommandCenterContribution[]>(() => {
     const platform = getDisplayPlatform();
     const shortcutKeys = (actionId: string) =>
@@ -326,6 +329,27 @@ export function CommandCenterRootActions() {
       },
     ];
 
+    if (hasSidebarViews) {
+      availableActions.push({
+        id: "cycle-sidebar-view",
+        group: "actions",
+        groupRank: 0,
+        rank: 8.5,
+        keywords: ["sidebar", "view", "switch", "cycle", "plugin", "layout"],
+        visibility: "query",
+        run: () => {
+          actionRegistry.dispatch("paseo/sidebar.view.cycle");
+        },
+        presentation: {
+          kind: "action",
+          title: t("settings.shortcuts.help.cycleSidebarView"),
+          sectionTitle: t("shell.commandCenter.actions"),
+          icon: PanelLeftIcon,
+          shortcutKeys: shortcutKeys("paseo/sidebar.view.cycle"),
+        },
+      });
+    }
+
     if (browserHostLabel) {
       availableActions.push({
         id: "copy-browser-host-name",
@@ -413,6 +437,7 @@ export function CommandCenterRootActions() {
     activeWorkspaceSelection,
     browserHostLabel,
     groupMode,
+    hasSidebarViews,
     homeRoute,
     actionRegistry,
     bindings,

@@ -3271,6 +3271,7 @@ export const ja: TranslationResources = {
         toggleSettings: "設定を切り替え",
         toggleFocusMode: "フォーカスモードを切り替え",
         cycleTheme: "テーマを順に切り替え",
+        cycleSidebarView: "サイドバー表示を順に切り替え",
         focusMessageInput: "メッセージ入力にフォーカス",
         toggleModelPicker: "モデル選択を開く／閉じる",
         cycleEffort: "推論の強度を順に切り替え",
