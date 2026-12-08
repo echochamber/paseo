@@ -44,6 +44,14 @@ resolve_dev_daemon_endpoint() {
 }
 
 configure_dev_paseo_home() {
+  # Agents launched by Paseo inherit the real PASEO_HOME; a dev daemon there replaces the user's daemon and stops their agents.
+  local real_home
+  real_home="$(cd "$HOME/.paseo" 2>/dev/null && pwd -P)"
+  if [ -n "${PASEO_HOME:-}" ] && [ -n "$real_home" ] && [ "${PASEO_DEV_ALLOW_REAL_HOME:-0}" != "1" ] &&
+    [ "$(cd "$PASEO_HOME" 2>/dev/null && pwd -P)" = "$real_home" ]; then
+    echo "dev-home: ignoring PASEO_HOME=$PASEO_HOME (the real Paseo home); using the checkout's dev home. Set PASEO_DEV_ALLOW_REAL_HOME=1 to override." >&2
+    unset PASEO_HOME
+  fi
   if [ -n "${PASEO_HOME:-}" ]; then
     export PASEO_HOME
     if [ -n "${PASEO_DEV_SEED_HOME:-}" ]; then
